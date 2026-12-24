@@ -1,6 +1,6 @@
-const fs = require("fs");
-
-const name = fs.readdirSync("/input")[0];
-const data = fs.readFileSync("/input/" + name, "utf-8");
-const lines = data ? data.replace(/\n$/, "").split("\n") : [];
-fs.writeFileSync("/output/" + name.replace(".in", ".out"), lines.map(line => [...line].reverse().join("") + "\n").join(""));
+const modulArsip = require("fs");
+const berkasMasuk = modulArsip.readdirSync("/input")[0];
+const isiMentah = modulArsip.readFileSync(`/input/${berkasMasuk}`, "utf-8");
+const daftarBaris = isiMentah ? isiMentah.replace(/\n$/, "").split("\n") : [];
+const keluaranTerbalik = daftarBaris.map(sebarisTeks => [...sebarisTeks].reverse().join("") + "\n").join("");
+modulArsip.writeFileSync(`/output/${berkasMasuk.replace(".in", ".out")}`, keluaranTerbalik);
